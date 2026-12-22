@@ -1,6 +1,6 @@
-# Clipboard History
+# Better Win Clipboard
 
-A lightweight Windows clipboard history manager inspired by `Win+V` and Ditto, written in **pure Python** (Tkinter + direct Win32 API calls via `ctypes`). Runs **without administrator privileges** and **without third-party packages**.
+An enhanced, lightweight Windows clipboard history manager (`Win+V` replacement), written in **pure Python** (Tkinter + direct Win32 API calls via `ctypes`). Runs **without administrator privileges** and **without third-party packages**.
 
 ## Features
 
