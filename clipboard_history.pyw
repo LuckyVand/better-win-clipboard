@@ -16,7 +16,8 @@ import history as hist  # noqa: E402
 import win32_clip as wc  # noqa: E402
 
 CONFIG_PATH = os.path.join(hist.DATA_DIR, 'config.json')
-ICON_PATH = os.path.join(hist.DATA_DIR, 'icon.ico')
+ASSET_ICON_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', 'icon.ico')
+ICON_PATH = ASSET_ICON_PATH if os.path.exists(ASSET_ICON_PATH) else os.path.join(hist.DATA_DIR, 'icon.ico')
 # WINDOW_POS empty = open near mouse cursor; set ('x,y') after dragging the window.
 DEFAULT_CONFIG = {
     'RETENTION_DAYS': 30,
@@ -867,10 +868,11 @@ def main():
     logging.basicConfig(filename=os.path.join(hist.DATA_DIR, 'errors.log'), level=logging.WARNING,
                         format='%(asctime)s %(levelname)s %(message)s')
     sys.excepthook = lambda *a: logging.error('Unhandled error', exc_info=a)
-    wc.CreateMutexW(None, False, 'Local\\ClipboardHistoryApp')
+    _mutex = wc.CreateMutexW(None, False, 'Local\\ClipboardHistoryApp')
     if ctypes.get_last_error() == 183:  # ERROR_ALREADY_EXISTS
         other = wc.FindWindowW(wc.WINDOW_CLASS, None)
         if other:
+            wc.AllowSetForegroundWindow(0xFFFFFFFF)  # ASFW_ANY: let existing instance take focus
             wc.PostMessageW(other, wc.WM_OPEN, 0, 0)
         return
     try:

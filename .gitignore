@@ -6,6 +6,7 @@ __pycache__/
 *.db-shm
 *.bin
 *.ico
+!assets/icon.ico
 *.log
 config.json
 Temp/

@@ -44,6 +44,7 @@ UnregisterHotKey = _api(user32, 'UnregisterHotKey', w.BOOL, w.HWND, ctypes.c_int
 VkKeyScanW = _api(user32, 'VkKeyScanW', ctypes.c_short, w.WCHAR)
 GetForegroundWindow = _api(user32, 'GetForegroundWindow', w.HWND)
 SetForegroundWindow = _api(user32, 'SetForegroundWindow', w.BOOL, w.HWND)
+AllowSetForegroundWindow = _api(user32, 'AllowSetForegroundWindow', w.BOOL, w.DWORD)
 GetAncestor = _api(user32, 'GetAncestor', w.HWND, w.HWND, w.UINT)
 IsWindow = _api(user32, 'IsWindow', w.BOOL, w.HWND)
 keybd_event = _api(user32, 'keybd_event', None, w.BYTE, w.BYTE, w.DWORD, ctypes.c_size_t)
