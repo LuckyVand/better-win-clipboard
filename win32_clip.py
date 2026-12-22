@@ -203,7 +203,7 @@ def read_clipboard(hwnd, limit):
             if flag and struct.unpack_from('<I', flag)[0] == 0:
                 return []
         wanted = [(f, n) for f, n in present if n in KEEP_FORMATS]
-        if 'CF_UNICODETEXT' in names:
+        if 'CF_UNICODETEXT' in names and owner_process() in OFFICE_APPS:
             # Excel and Word attach a snapshot image alongside text; skip it when text is present.
             wanted = [(f, n) for f, n in wanted if n not in IMAGE_FORMATS]
         output = []
